@@ -264,8 +264,8 @@
     const readyCount = filtered.filter((a) => !a.isSlot).length;
     el.resultCount.textContent =
       readyCount === 0
-        ? `${filtered.length} ${filtered.length === 1 ? 'casilla lista' : 'casillas listas'}`
-        : `${filtered.length} ${filtered.length === 1 ? 'app' : 'apps'}`;
+        ? `${filtered.length} ${filtered.length === 1 ? 'espacio disponible' : 'espacios disponibles'}`
+        : `${filtered.length} ${filtered.length === 1 ? 'aplicación' : 'aplicaciones'}`;
 
     if (filtered.length === 0) {
       el.appsGrid.innerHTML = '';
@@ -475,9 +475,9 @@
       const appCount = state.apps.length - slotCount;
       el.appsCount.textContent =
         appCount === 0
-          ? `${slotCount} casillas disponibles`
-        : slotCount === 0 ? `${appCount} apps`
-          : `${appCount} ${appCount === 1 ? 'app' : 'apps'} · ${slotCount} casillas libres`;
+          ? `${slotCount} espacios disponibles`
+        : slotCount === 0 ? `${appCount} aplicaciones`
+          : `${appCount} aplicaciones · ${slotCount} espacios libres`;
       el.updatedAt.textContent = formatDate(state.store.updatedAt);
 
       renderCategories();

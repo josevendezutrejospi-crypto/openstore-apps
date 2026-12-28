@@ -1,17 +1,39 @@
-# VendezúStorweb
+# VendezúStorweb — Tu Tienda de Apps de Código Abierto
 
-Tienda web instalable (PWA) con una interfaz limpia inspirada en la organización de la App Store y detalles visuales Liquid Glass.
+Tienda web instalable (**PWA**) hospedada en **GitHub Pages**, diseñada con estilo oscuro luminoso (violeta / azul) y casillas listas para completar con tus aplicaciones de código abierto.
 
-## Catálogo
-`apps.json` comienza vacío intencionalmente. Se retiraron las aplicaciones de demostración. Las aplicaciones reales se incorporarán cuando se compartan sus enlaces y recursos.
+- **Tienda en vivo:** https://josevendezutrejospi-crypto.github.io/openstore-apps/
+- **Repositorio:** https://github.com/josevendezutrejospi-crypto/openstore-apps
 
-## Referencias visuales incorporadas
-- Transparencias tipo cristal y desenfoque sutil en navegación y búsqueda.
-- Tarjetas con profundidad, bordes suaves y estados hover discretos.
-- Transiciones ligeras y animación de apertura de ventanas.
-- Respeto por la preferencia del sistema de reducir movimiento.
+## Cómo agregar o reemplazar una casilla
 
-Los efectos se usan como acentos; se conserva una base clara y minimalista para no sobrecargar la experiencia.
+Edita **`apps.json`** y cambia `"isSlot": false` en la casilla deseada (o agrega un bloque nuevo):
 
-## Publicación
-Proyecto estático preparado para GitHub Pages.
+1. Sube el **logo** de tu app en `assets/apps/`.
+2. *(Opcional)* Sube un **video de referencia** en `assets/videos/` o pega un enlace de **YouTube** en `"videoUrl"`.
+3. Completa `"downloadUrl"` con el enlace directo de descarga.
+
+```json
+{
+  "id": "mi-app",
+  "isSlot": false,
+  "name": "Nombre de tu App",
+  "developer": "Autor o Equipo",
+  "category": "Multimedia",
+  "platform": ["Android", "PC"],
+  "version": "1.0.0",
+  "size": "18 MB",
+  "license": "MIT",
+  "featured": true,
+  "icon": "./assets/apps/mi-app.png",
+  "shortDescription": "Descripción breve para la tarjeta.",
+  "description": "Descripción completa dentro de la ficha.",
+  "downloadUrl": "https://tu-enlace-de-descarga.com",
+  "repoUrl": "https://github.com/usuario/mi-app",
+  "videoUrl": "./assets/videos/mi-app.mp4",
+  "highlights": [
+    "Sin anuncios",
+    "Código abierto"
+  ]
+}
+```

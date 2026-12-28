@@ -1,82 +1,304 @@
-
 {
+  "store": {
+    "name": "VendezúStorweb",
+    "prefix": "Vendezú",
+    "highlight": "Storweb",
+    "tagline": "Tu Tienda de Apps de Código Abierto",
+    "updatedAt": "2026-12-28"
+  },
   "apps": [
     {
-      "id": "bitchord",
-      "name": "BitChord",
-      "version": "1.12",
-      "developer": "Proyecto BitChord",
-      "category": "Música y audio",
-      "license": "GPL-3.0",
-      "platform": "Android",
-      "description": "Un reproductor musical con una experiencia moderna, biblioteca musical y funciones avanzadas de reproducción.",
-      "features": [
-        "Reproducción musical",
-        "Letras sincronizadas",
-        "Automix y transiciones",
-        "Biblioteca musical",
-        "Funciones de reproducción sin conexión"
+      "id": "vlc",
+      "isSlot": false,
+      "name": "VLC",
+      "developer": "VideoLAN",
+      "category": "Multimedia",
+      "platform": [
+        "Android",
+        "Android TV",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux"
       ],
-      "downloadUrl": "https://github.com/",
-      "sourceUrl": "",
-      "openSource": true
+      "version": "Última disponible (consultar fuente oficial)",
+      "size": "Depende de la plataforma",
+      "license": "GPL-2.0-or-later (Android: GPL-3.0 de facto)",
+      "featured": true,
+      "icon": "./assets/apps/vlc.svg",
+      "shortDescription": "Reproductor multimedia libre para reproducir archivos, discos, streams y redes.",
+      "description": "VLC es un reproductor multimedia libre y de código abierto desarrollado por VideoLAN. Reproduce una amplia variedad de archivos, discos, streams y dispositivos; también puede convertir, codificar y transmitir contenido. En Android incluye biblioteca de audio y vídeo y soporte para streams de red. La disponibilidad y algunas funciones varían según plataforma.",
+      "downloadUrl": "https://www.videolan.org/vlc/",
+      "repoUrl": "https://github.com/videolan/vlc",
+      "videoUrl": "",
+      "highlights": [
+        "Reproduce gran variedad de formatos y protocolos",
+        "Biblioteca multimedia y reproducción en red",
+        "Disponible en escritorio, móvil y TV"
+      ],
+      "sourceNote": "Descripción y licencia según VideoLAN; la app Android tiene repositorio separado."
     },
     {
-      "id": "xuper-hydra",
-      "name": "Xuper Hydra HDR 4KP",
-      "version": "Por confirmar",
-      "developer": "Netxxus",
-      "category": "Entretenimiento",
-      "license": "No confirmada",
-      "platform": "Android y Android TV",
-      "description": "Aplicación audiovisual orientada al entretenimiento y reproducción de contenido multimedia.",
-      "features": [
-        "Experiencia multimedia",
-        "Orientación a televisores Android",
-        "Interfaz de entretenimiento"
+      "id": "bitwarden",
+      "isSlot": false,
+      "name": "Bitwarden",
+      "developer": "Bitwarden Inc.",
+      "category": "Seguridad",
+      "platform": [
+        "Android",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
       ],
-      "downloadUrl": "https://github.com/Netxxus/Netxxus-Phantom/releases",
-      "sourceUrl": "https://github.com/Netxxus/Netxxus-Phantom",
-      "openSource": false
+      "version": "Última disponible (consultar fuente oficial)",
+      "size": "Depende de la plataforma",
+      "license": "GPL-3.0 (clientes; revisar componentes y servicios)",
+      "featured": true,
+      "icon": "./assets/apps/bitwarden.svg",
+      "shortDescription": "Gestor de contraseñas de código abierto con autocompletado y sincronización.",
+      "description": "Bitwarden permite guardar y sincronizar contraseñas, passkeys, tarjetas, identidades y notas seguras en una bóveda cifrada. Incluye generador de contraseñas, autocompletado en sitios y apps, desbloqueo biométrico y opciones de autenticación en dos pasos. Algunas funciones avanzadas dependen del plan contratado. El código de los clientes está publicado para revisión.",
+      "downloadUrl": "https://bitwarden.com/download/",
+      "repoUrl": "https://github.com/bitwarden/clients",
+      "videoUrl": "",
+      "highlights": [
+        "Bóveda cifrada y sincronización entre dispositivos",
+        "Autocompletado y generador de contraseñas",
+        "Passkeys y autenticación en dos pasos",
+        "Algunas funciones son de pago"
+      ],
+      "sourceNote": "Las características dependen del plan y del cliente."
+    },
+    {
+      "id": "localsend",
+      "isSlot": false,
+      "name": "LocalSend",
+      "developer": "Equipo LocalSend",
+      "category": "Utilidades",
+      "platform": [
+        "Android",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "version": "Última disponible (consultar fuente oficial)",
+      "size": "Depende de la plataforma",
+      "license": "Apache-2.0",
+      "featured": true,
+      "icon": "./assets/apps/localsend.svg",
+      "shortDescription": "Comparte archivos entre dispositivos cercanos por la red local, sin internet ni cuenta.",
+      "description": "LocalSend es una herramienta libre y multiplataforma para enviar archivos y texto entre dispositivos conectados a la misma red local. No necesita cuenta ni conexión a internet; las transferencias usan HTTPS y admiten verificación mediante PIN. Los datos permanecen en la red local y no pasan por un servidor externo.",
+      "downloadUrl": "https://localsend.org/download",
+      "repoUrl": "https://github.com/localsend/localsend",
+      "videoUrl": "",
+      "highlights": [
+        "Transferencias locales sin internet",
+        "No requiere cuenta ni registro",
+        "HTTPS y opción de verificación con PIN",
+        "Soporta múltiples plataformas"
+      ],
+      "sourceNote": "Características resumidas desde la página oficial de LocalSend."
+    },
+    {
+      "id": "joplin",
+      "isSlot": false,
+      "name": "Joplin",
+      "developer": "Laurent Cozic y comunidad",
+      "category": "Productividad",
+      "platform": [
+        "Android",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "version": "Última disponible (consultar fuente oficial)",
+      "size": "Depende de la plataforma",
+      "license": "AGPL-3.0",
+      "featured": false,
+      "icon": "./assets/apps/joplin.svg",
+      "shortDescription": "Notas y tareas en Markdown, con búsqueda, plugins y sincronización cifrada.",
+      "description": "Joplin es una aplicación libre de notas y listas de tareas que organiza el contenido en libretas y etiquetas. Trabaja con Markdown, permite importar notas de Evernote, buscar en el contenido y personalizarse mediante plugins y temas. Es offline-first y puede sincronizarse con varios servicios; admite cifrado de extremo a extremo.",
+      "downloadUrl": "https://joplinapp.org/help/install/",
+      "repoUrl": "https://github.com/laurent22/joplin",
+      "videoUrl": "",
+      "highlights": [
+        "Notas en Markdown y listas de tareas",
+        "Importación desde Evernote",
+        "Sincronización con cifrado de extremo a extremo",
+        "Plugins, temas y Web Clipper"
+      ],
+      "sourceNote": "Disponibilidad y funciones según la documentación oficial de Joplin."
+    },
+    {
+      "id": "newpipe",
+      "isSlot": false,
+      "name": "NewPipe",
+      "developer": "Team NewPipe",
+      "category": "Multimedia",
+      "platform": [
+        "Android"
+      ],
+      "version": "Última disponible (consultar fuente oficial)",
+      "size": "Depende de la plataforma",
+      "license": "GPL-3.0",
+      "featured": false,
+      "icon": "./assets/apps/newpipe.svg",
+      "shortDescription": "Cliente ligero y privado para explorar y reproducir contenido multimedia en Android.",
+      "description": "NewPipe es un front-end libre y ligero para Android. Permite explorar servicios compatibles sin depender de Google Play Services ni iniciar sesión. Ofrece reproducción en segundo plano y ventana emergente, descargas de vídeo, audio y subtítulos, suscripciones locales, listas, historial y soporte para varios servicios.",
+      "downloadUrl": "https://newpipe.net/",
+      "repoUrl": "https://github.com/TeamNewPipe/NewPipe",
+      "videoUrl": "",
+      "highlights": [
+        "Reproducción en segundo plano y ventana emergente",
+        "Descarga de vídeo, audio y subtítulos",
+        "Suscripciones y listas locales",
+        "No requiere Google Play Services"
+      ],
+      "sourceNote": "Las fuentes y servicios compatibles pueden cambiar; consulta la web oficial."
+    },
+    {
+      "id": "fdroid",
+      "isSlot": false,
+      "name": "F-Droid",
+      "developer": "F-Droid",
+      "category": "Utilidades",
+      "platform": [
+        "Android"
+      ],
+      "version": "Última disponible (consultar fuente oficial)",
+      "size": "Depende de la plataforma",
+      "license": "GPL-3.0-or-later",
+      "featured": false,
+      "icon": "./assets/apps/fdroid.svg",
+      "shortDescription": "Catálogo e instalador Android para descubrir, instalar y actualizar software libre.",
+      "description": "F-Droid es un catálogo instalable de aplicaciones libres para Android. Su cliente permite explorar y buscar apps, instalar y mantener actualizaciones, consultar versiones antiguas o beta y añadir repositorios compatibles. El repositorio oficial usa metadatos firmados y ofrece información sobre código fuente, licencias y compilaciones.",
+      "downloadUrl": "https://f-droid.org/",
+      "repoUrl": "https://github.com/f-droid/fdroidclient",
+      "videoUrl": "",
+      "highlights": [
+        "Catálogo de aplicaciones libres",
+        "Búsqueda, categorías y actualizaciones",
+        "Permite añadir repositorios compatibles",
+        "Verificación de metadatos y firmas"
+      ],
+      "sourceNote": "F-Droid recomienda instalar desde su cliente para recibir avisos de actualización."
+    },
+    {
+      "id": "bitchord",
+      "isSlot": false,
+      "name": "BitChord",
+      "developer": "TeamBitChord",
+      "category": "Música y audio",
+      "platform": [
+        "Android",
+        "Android TV",
+        "Wear OS"
+      ],
+      "version": "v1.12",
+      "size": "Consultar APK universal",
+      "license": "GPL-3.0",
+      "featured": true,
+      "icon": "https://github.com/SayuZX/BitChord/raw/refs/heads/main/Logo.png",
+      "shortDescription": "Cliente de YouTube Music con letras sincronizadas, descargas y reproducción avanzada.",
+      "description": "BitChord es un reproductor Android y cliente independiente de YouTube Music. Incluye biblioteca local, reproducción en segundo plano, letras sincronizadas palabra por palabra, descargas sin conexión, reproducción gapless, crossfade y Automix en beta. También permite configurar fuentes de audio y consultar datos técnicos del audio. No está afiliado a Google ni a YouTube.",
+      "downloadUrl": "https://github.com/TeamBitChord/BitChord/releases",
+      "repoUrl": "https://github.com/TeamBitChord/BitChord",
+      "videoUrl": "",
+      "highlights": [
+        "Letras sincronizadas y carátulas animadas",
+        "Descargas y biblioteca local",
+        "Crossfade y Automix (beta)",
+        "GPL-3.0; Android 8.0 o posterior según la publicación v1.12"
+      ],
+      "sourceNote": "Versión v1.12 y compatibilidad según la publicación de lanzamiento."
     },
     {
       "id": "simpmusic",
+      "isSlot": false,
       "name": "SimpMusic",
-      "version": "Por confirmar",
-      "developer": "Maxrave",
+      "developer": "maxrave-dev y comunidad",
       "category": "Música y audio",
-      "license": "GPL-3.0",
-      "platform": "Android",
-      "description": "Cliente musical de código abierto con reproducción en segundo plano y herramientas para disfrutar de música.",
-      "features": [
-        "Reproducción en segundo plano",
-        "Letras sincronizadas",
-        "Descargas sin conexión",
-        "Android Auto",
-        "SponsorBlock"
+      "platform": [
+        "Android",
+        "iOS",
+        "Windows",
+        "macOS",
+        "Linux"
       ],
+      "version": "Consultar última release",
+      "size": "Depende de la plataforma",
+      "license": "GPL-3.0 (con términos adicionales)",
+      "featured": true,
+      "icon": "https://github.com/maxrave-dev/SimpMusic/raw/refs/heads/dev/fastlane/metadata/android/en-US/images/icon.png",
+      "shortDescription": "Cliente FOSS de YouTube Music con sincronización, letras y herramientas avanzadas.",
+      "description": "SimpMusic es un cliente de YouTube Music multiplataforma. Ofrece reproducción en segundo plano, biblioteca y sincronización entre dispositivos, letras sincronizadas, ecualizador, importación de playlists, descargas y reproducción sin conexión, Android Auto y funciones como SponsorBlock. Algunas características dependen de la plataforma o de servicios externos.",
       "downloadUrl": "https://github.com/maxrave-dev/SimpMusic/releases",
-      "sourceUrl": "https://github.com/maxrave-dev/SimpMusic",
-      "openSource": true
+      "repoUrl": "https://github.com/maxrave-dev/SimpMusic",
+      "videoUrl": "",
+      "highlights": [
+        "Android, iOS y escritorio",
+        "Biblioteca sincronizada entre dispositivos",
+        "Letras, ecualizador y Android Auto",
+        "GPL-3.0 con condiciones adicionales; revisar licencia antes de redistribuir"
+      ],
+      "sourceNote": "Las condiciones adicionales de la licencia reservan el nombre y logo SimpMusic."
     },
     {
       "id": "mochy-music",
+      "isSlot": false,
       "name": "Mochy Music",
-      "version": "Por confirmar",
       "developer": "realidkroo",
       "category": "Música y audio",
-      "license": "GPL-3.0",
-      "platform": "Android",
-      "description": "Reproductor musical FOSS con opciones de personalización y funciones avanzadas de audio.",
-      "features": [
-        "Reproductor musical",
-        "Biblioteca de música",
-        "Personalización",
-        "Compatibilidad con DAC USB"
+      "platform": [
+        "Android"
       ],
+      "version": "Consultar última release",
+      "size": "Consultar release",
+      "license": "GPL-3.0",
+      "featured": false,
+      "icon": "https://mochy.fun/assets/img/logo.svg",
+      "shortDescription": "Reproductor musical personalizable con estilos de interfaz y letras.",
+      "description": "Mochy Music es un reproductor musical para Android centrado en la personalización. El proyecto documenta estilos de reproductor, ajustes de interfaz y desenfoque, integración con fuentes musicales y servicios de letras, además de herramientas para importar música y listas desde otros servicios compatibles.",
       "downloadUrl": "https://github.com/realidkroo/Mochy-Music/releases",
-      "sourceUrl": "https://github.com/realidkroo/Mochy-Music",
-      "openSource": true
+      "repoUrl": "https://github.com/realidkroo/Mochy-Music",
+      "videoUrl": "",
+      "highlights": [
+        "Interfaz y estilos de reproductor personalizables",
+        "Integraciones para importar bibliotecas",
+        "Letras y opciones de audio",
+        "GPL-3.0"
+      ],
+      "sourceNote": "Consulta la documentación del proyecto para conocer el estado beta de funciones concretas."
+    },
+    {
+      "id": "xuper-hydra",
+      "isSlot": false,
+      "name": "Xuper Hydra HDR 4KP",
+      "developer": "Netxxus",
+      "category": "Multimedia",
+      "platform": [
+        "Android"
+      ],
+      "version": "Consultar publicación de GitHub",
+      "size": "Varía según el APK publicado",
+      "license": "No verificada",
+      "featured": false,
+      "icon": "./assets/apps/xuper-hydra-placeholder.svg",
+      "shortDescription": "Aplicación multimedia distribuida mediante publicaciones APK de Netxxus.",
+      "description": "Xuper Hydra HDR 4KP se incorpora con el enlace de publicaciones del repositorio Netxxus/Netxxus-Phantom. La página de releases contiene distintos APK con nombres y tamaños diferentes. No se ha podido confirmar una ficha técnica única, la licencia de código abierto ni que todos los APK correspondan a la misma variante. Revisa el nombre del archivo, el desarrollador y los permisos antes de instalar.",
+      "downloadUrl": "https://github.com/Netxxus/Netxxus-Phantom/releases",
+      "repoUrl": "https://github.com/Netxxus/Netxxus-Phantom",
+      "videoUrl": "",
+      "highlights": [
+        "Descarga enlazada a la página de releases del repositorio",
+        "Hay varios APK distintos: verifica la variante antes de instalar",
+        "Licencia y especificaciones completas no verificadas",
+        "No etiquetada como open source hasta verificar su licencia"
+      ],
+      "sourceNote": "Icono oficial y licencia no localizados/verificados durante la revisión."
     }
   ]
 }

@@ -11,7 +11,8 @@
   };
 
   const el = {
-    storeName: document.getElementById('store-name'),
+    storePrefix: document.getElementById('store-prefix'),
+    storeHighlight: document.getElementById('store-highlight'),
     storeTagline: document.getElementById('store-tagline'),
     appsCount: document.getElementById('apps-count'),
     updatedAt: document.getElementById('updated-at'),
@@ -23,7 +24,6 @@
     resultCount: document.getElementById('result-count'),
     emptyState: document.getElementById('empty-state'),
     resetFiltersBtn: document.getElementById('reset-filters-btn'),
-    themeToggle: document.getElementById('theme-toggle'),
     installBtn: document.getElementById('install-btn'),
     heroInstallBtn: document.getElementById('hero-install-btn'),
     installedBadge: document.getElementById('installed-badge'),
@@ -35,6 +35,7 @@
     modalDev: document.getElementById('modal-app-dev'),
     modalBadges: document.getElementById('modal-badges'),
     modalDownloadBtn: document.getElementById('modal-download-btn'),
+    modalDownloadLabel: document.getElementById('modal-download-label'),
     modalRepoBtn: document.getElementById('modal-repo-btn'),
     modalShareBtn: document.getElementById('modal-share-btn'),
     modalMedia: document.getElementById('modal-media'),
@@ -42,7 +43,7 @@
     modalDesc: document.getElementById('modal-description'),
     modalHighlightsWrap: document.getElementById('modal-highlights-wrap'),
     modalHighlights: document.getElementById('modal-highlights'),
-    // Install guide modal
+    // Install modal
     installModal: document.getElementById('install-modal'),
     installModalClose: document.getElementById('install-modal-close'),
     installModalOk: document.getElementById('install-modal-ok'),
@@ -55,9 +56,7 @@
     el.toast.textContent = message;
     el.toast.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      el.toast.classList.add('hidden');
-    }, 2600);
+    toastTimer = setTimeout(() => el.toast.classList.add('hidden'), 2600);
   }
 
   function escapeHtml(str = '') {
@@ -103,21 +102,6 @@
     })}`;
   }
 
-  // Theme
-  function initTheme() {
-    const saved = localStorage.getItem('openstore-theme');
-    if (saved === 'light' || saved === 'dark') {
-      document.documentElement.dataset.theme = saved;
-    }
-    el.themeToggle.addEventListener('click', () => {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const current = document.documentElement.dataset.theme || (prefersDark ? 'dark' : 'light');
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem('openstore-theme', next);
-    });
-  }
-
   // PWA Installation
   function isStandalone() {
     return (
@@ -140,7 +124,7 @@
       const { outcome } = await state.deferredPrompt.userChoice;
       state.deferredPrompt = null;
       if (outcome === 'accepted') {
-        showToast('Instalando OpenStore en tu dispositivo...');
+        showToast('Instalando VendezúStorweb en tu dispositivo...');
       }
       return;
     }
@@ -158,7 +142,7 @@
     window.addEventListener('appinstalled', () => {
       state.deferredPrompt = null;
       updateInstallUI();
-      showToast('OpenStore se instaló correctamente.');
+      showToast('VendezúStorweb se instaló correctamente.');
     });
 
     el.installBtn.addEventListener('click', handleInstallClick);
@@ -178,7 +162,15 @@
     }
   }
 
-  // Catalog rendering
+  function renderIcon(app, sizeClass = 'app-icon-lg') {
+    if (app.isSlot) {
+      const num = String(app.slotNumber || '').padStart(2, '0');
+      return `<div class="slot-badge" aria-hidden="true"><small>Casilla</small>${escapeHtml(num || '+')}</div>`;
+    }
+    return `<img src="${escapeHtml(app.icon)}" alt="Logo de ${escapeHtml(app.name)}" class="${sizeClass}" loading="lazy" />`;
+  }
+
+  // Categories
   function getCategories() {
     const unique = new Set(state.apps.map((app) => app.category).filter(Boolean));
     return ['Todas', ...Array.from(unique)];
@@ -236,11 +228,14 @@
     }
     el.featuredSection.classList.remove('hidden');
     el.featuredGrid.innerHTML = featured
-      .map(
-        (app) => `
-          <article class="featured-card" tabindex="0" role="button" data-app-id="${escapeHtml(app.id)}" aria-label="Ver detalles de ${escapeHtml(app.name)}">
+      .map((app) => {
+        const actionHtml = app.downloadUrl
+          ? `<a href="${escapeHtml(app.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn-get" data-stop-prop="true">Descargar</a>`
+          : `<span class="btn-get">Ver casilla</span>`;
+        return `
+          <article class="featured-card ${app.isSlot ? 'is-slot' : ''}" tabindex="0" role="button" data-app-id="${escapeHtml(app.id)}" aria-label="Ver detalles de ${escapeHtml(app.name)}">
             <div class="featured-top">
-              <img src="${escapeHtml(app.icon)}" alt="Logo de ${escapeHtml(app.name)}" class="app-icon-lg" loading="lazy" />
+              ${renderIcon(app, 'app-icon-lg')}
               <div class="featured-meta">
                 <div class="app-category-label">${escapeHtml(app.category)}</div>
                 <h3 class="app-name">${escapeHtml(app.name)}</h3>
@@ -250,20 +245,14 @@
             <p class="app-desc">${escapeHtml(app.shortDescription)}</p>
             <div class="featured-footer">
               <div class="tag-row">
-                <span class="tag">${escapeHtml(app.license || 'Open Source')}</span>
+                ${app.isSlot ? '<span class="tag tag-slot">Disponible</span>' : `<span class="tag">${escapeHtml(app.license || 'Open Source')}</span>`}
                 ${app.videoUrl ? '<span class="tag tag-video">Video</span>' : ''}
               </div>
-              <a
-                href="${escapeHtml(app.downloadUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-get"
-                data-stop-prop="true"
-              >Descargar</a>
+              ${actionHtml}
             </div>
           </article>
-        `
-      )
+        `;
+      })
       .join('');
     bindCardEvents(el.featuredGrid);
   }
@@ -272,7 +261,11 @@
     renderFeatured();
     const filtered = state.apps.filter(matchesFilter);
 
-    el.resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'app' : 'apps'}`;
+    const readyCount = filtered.filter((a) => !a.isSlot).length;
+    el.resultCount.textContent =
+      readyCount === 0
+        ? `${filtered.length} ${filtered.length === 1 ? 'casilla lista' : 'casillas listas'}`
+        : `${filtered.length} ${filtered.length === 1 ? 'app' : 'apps'}`;
 
     if (filtered.length === 0) {
       el.appsGrid.innerHTML = '';
@@ -282,29 +275,26 @@
 
     el.emptyState.classList.add('hidden');
     el.appsGrid.innerHTML = filtered
-      .map(
-        (app) => `
-          <article class="app-row-card" tabindex="0" role="button" data-app-id="${escapeHtml(app.id)}" aria-label="Ver detalles de ${escapeHtml(app.name)}">
-            <img src="${escapeHtml(app.icon)}" alt="Logo de ${escapeHtml(app.name)}" class="app-icon-md" loading="lazy" />
+      .map((app) => {
+        const actionHtml = app.downloadUrl
+          ? `<a href="${escapeHtml(app.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn-get" data-stop-prop="true">Descargar</a>`
+          : `<span class="btn-get">Abrir</span>`;
+        return `
+          <article class="app-row-card ${app.isSlot ? 'is-slot' : ''}" tabindex="0" role="button" data-app-id="${escapeHtml(app.id)}" aria-label="Ver detalles de ${escapeHtml(app.name)}">
+            ${renderIcon(app, 'app-icon-md')}
             <div class="app-row-info">
               <h3 class="app-name">${escapeHtml(app.name)}</h3>
               <p class="app-row-desc">${escapeHtml(app.shortDescription)}</p>
               <div class="tag-row">
                 <span class="tag">${escapeHtml(app.category)}</span>
-                <span class="tag">${escapeHtml(app.license || 'OSS')}</span>
+                ${app.isSlot ? '<span class="tag tag-slot">Casilla libre</span>' : `<span class="tag">${escapeHtml(app.license || 'OSS')}</span>`}
                 ${app.videoUrl ? '<span class="tag tag-video">Video</span>' : ''}
               </div>
             </div>
-            <a
-              href="${escapeHtml(app.downloadUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-get"
-              data-stop-prop="true"
-            >Descargar</a>
+            ${actionHtml}
           </article>
-        `
-      )
+        `;
+      })
       .join('');
 
     bindCardEvents(el.appsGrid);
@@ -333,7 +323,7 @@
   // Detail modal
   function openAppModal(app) {
     state.activeApp = app;
-    el.modalIcon.src = app.icon;
+    el.modalIcon.src = app.icon || './assets/icons/logo.png';
     el.modalIcon.alt = `Logo de ${app.name}`;
     el.modalName.textContent = app.name;
     el.modalDev.textContent = app.developer;
@@ -343,7 +333,15 @@
       .map((b) => `<span class="tag">${escapeHtml(b)}</span>`)
       .join('');
 
-    el.modalDownloadBtn.href = app.downloadUrl;
+    if (app.downloadUrl) {
+      el.modalDownloadBtn.href = app.downloadUrl;
+      el.modalDownloadBtn.classList.remove('is-disabled');
+      el.modalDownloadLabel.textContent = 'Ir a descargar';
+    } else {
+      el.modalDownloadBtn.href = '#';
+      el.modalDownloadBtn.classList.add('is-disabled');
+      el.modalDownloadLabel.textContent = 'Enlace pendiente';
+    }
 
     if (app.repoUrl) {
       el.modalRepoBtn.href = app.repoUrl;
@@ -383,8 +381,8 @@
             <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
           </svg>
           <div>
-            <strong>Espacio listo para el video de referencia</strong>
-            <span>Agrega una ruta MP4 en <code>assets/videos/</code> o un enlace de YouTube en <code>videoUrl</code> dentro de <code>apps.json</code>.</span>
+            <strong>${app.isSlot ? 'Aquí irá el video de referencia de tu app' : 'Sin video de referencia todavía'}</strong>
+            <span>Puedes añadir un MP4 en <code>assets/videos/</code> o un enlace de YouTube en <code>videoUrl</code>.</span>
           </div>
         </div>
       `;
@@ -393,11 +391,11 @@
     el.modalStats.innerHTML = `
       <div class="stat-item">
         <span class="stat-label">Versión</span>
-        <span class="stat-value">${escapeHtml(app.version || 'Última')}</span>
+        <span class="stat-value">${escapeHtml(app.version || 'Por asignar')}</span>
       </div>
       <div class="stat-item">
         <span class="stat-label">Tamaño</span>
-        <span class="stat-value">${escapeHtml(app.size || 'Variable')}</span>
+        <span class="stat-value">${escapeHtml(app.size || '—')}</span>
       </div>
       <div class="stat-item">
         <span class="stat-label">Licencia</span>
@@ -423,7 +421,7 @@
 
   function closeAppModal() {
     el.appModal.classList.add('hidden');
-    el.modalMedia.innerHTML = ''; // stops video playback
+    el.modalMedia.innerHTML = '';
     document.body.style.overflow = '';
     state.activeApp = null;
     if (window.location.hash.startsWith('#app=')) {
@@ -442,7 +440,7 @@
       const shareUrl = `${window.location.origin}${window.location.pathname}#app=${encodeURIComponent(state.activeApp.id)}`;
       try {
         await navigator.clipboard.writeText(shareUrl);
-        showToast('Enlace directo copiado al portapapeles.');
+        showToast('Enlace directo copiado.');
       } catch {
         showToast('No se pudo copiar automáticamente.');
       }
@@ -465,37 +463,39 @@
       state.store = data.store || {};
       state.apps = Array.isArray(data.apps) ? data.apps : [];
 
+      if (state.store.prefix) el.storePrefix.textContent = state.store.prefix;
+      if (state.store.highlight) el.storeHighlight.textContent = state.store.highlight;
+      if (state.store.tagline) el.storeTagline.textContent = state.store.tagline;
       if (state.store.name) {
-        el.storeName.textContent = state.store.name;
-        document.title = `${state.store.name} — Tienda de Apps de Código Abierto`;
-      }
-      if (state.store.tagline) {
-        el.storeTagline.textContent = state.store.tagline;
+        document.title = `${state.store.name} — ${state.store.tagline || 'Tienda de Apps'}`;
       }
 
-      el.appsCount.textContent = `${state.apps.length} ${state.apps.length === 1 ? 'app' : 'apps'}`;
+      const slotCount = state.apps.filter((a) => a.isSlot).length;
+      const appCount = state.apps.length - slotCount;
+      el.appsCount.textContent =
+        appCount === 0
+          ? `${slotCount} casillas disponibles`
+          : `${appCount} ${appCount === 1 ? 'app' : 'apps'} · ${slotCount} casillas libres`;
       el.updatedAt.textContent = formatDate(state.store.updatedAt);
 
       renderCategories();
       renderApps();
 
-      // Deep link support (#app=id)
       const hashMatch = window.location.hash.match(/^#app=(.+)$/);
       if (hashMatch) {
         const targetId = decodeURIComponent(hashMatch[1]);
         const targetApp = state.apps.find((a) => a.id === targetId);
         if (targetApp) openAppModal(targetApp);
       }
-    } catch (err) {
+    } catch {
       el.appsGrid.innerHTML = '';
       el.emptyState.classList.remove('hidden');
       el.emptyState.querySelector('.empty-title').textContent = 'Error al cargar el catálogo';
-      el.emptyState.querySelector('.empty-text').textContent = 'Verifica que el archivo apps.json sea válido y vuelve a intentarlo.';
+      el.emptyState.querySelector('.empty-text').textContent = 'Verifica que el archivo apps.json sea válido.';
     }
   }
 
   function init() {
-    initTheme();
     initPWA();
     initModals();
 

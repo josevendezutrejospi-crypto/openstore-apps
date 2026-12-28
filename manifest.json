@@ -1,13 +1,13 @@
 {
-  "name": "OpenStore — Tienda de Apps de Código Abierto",
-  "short_name": "OpenStore",
-  "description": "Catálogo instalable de aplicaciones de código abierto con vista previa en video, logos y enlaces directos de descarga.",
+  "name": "VendezúStorweb — Tu Tienda de Apps de Código Abierto",
+  "short_name": "VendezúStorweb",
+  "description": "Tu tienda de aplicaciones de código abierto instalable como acceso directo (PWA), con logos, videos de referencia y descarga rápida.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0F57D0",
-  "theme_color": "#0F57D0",
+  "background_color": "#05060b",
+  "theme_color": "#05060b",
   "lang": "es",
   "categories": ["utilities", "productivity", "shopping"],
   "icons": [

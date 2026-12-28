@@ -1,4 +1,4 @@
-const CACHE_NAME = 'openstore-v1';
+const CACHE_NAME = 'vendezustorweb-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,8 @@ const STATIC_ASSETS = [
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/favicon.png',
-  './assets/icons/apple-touch-icon.png'
+  './assets/icons/apple-touch-icon.png',
+  './assets/icons/hero-banner.jpg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,7 +40,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Always try network first for apps.json so updates appear immediately
+  // Network-first for apps.json so new apps appear immediately
   if (url.pathname.endsWith('apps.json')) {
     event.respondWith(
       fetch(request)
@@ -53,7 +54,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for same-origin static assets
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {

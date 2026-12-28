@@ -312,6 +312,7 @@
       };
       card.addEventListener('click', open);
       card.addEventListener('keydown', (e) => {
+        if (e.target !== card) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           open();
@@ -338,7 +339,7 @@
       el.modalDownloadBtn.classList.remove('is-disabled');
       el.modalDownloadLabel.textContent = 'Ir a descargar';
     } else {
-      el.modalDownloadBtn.href = '#';
+      el.modalDownloadBtn.removeAttribute('href');
       el.modalDownloadBtn.classList.add('is-disabled');
       el.modalDownloadLabel.textContent = 'Enlace pendiente';
     }
@@ -475,6 +476,7 @@
       el.appsCount.textContent =
         appCount === 0
           ? `${slotCount} casillas disponibles`
+        : slotCount === 0 ? `${appCount} apps`
           : `${appCount} ${appCount === 1 ? 'app' : 'apps'} · ${slotCount} casillas libres`;
       el.updatedAt.textContent = formatDate(state.store.updatedAt);
 

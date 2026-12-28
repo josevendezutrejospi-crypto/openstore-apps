@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vendezustorweb-v2';
+const CACHE_NAME = 'vendezustorweb-v3';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,13 @@ const STATIC_ASSETS = [
   './assets/icons/icon-512.png',
   './assets/icons/favicon.png',
   './assets/icons/apple-touch-icon.png',
-  './assets/icons/hero-banner.jpg'
+  './assets/icons/hero-banner.jpg',
+  './assets/apps/vlc.svg',
+  './assets/apps/bitwarden.svg',
+  './assets/apps/localsend.svg',
+  './assets/apps/joplin.svg',
+  './assets/apps/newpipe.svg',
+  './assets/apps/fdroid.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -40,32 +46,18 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Network-first for apps.json so new apps appear immediately
-  if (url.pathname.endsWith('apps.json')) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
+  if (url.origin !== self.location.origin) return;
+
+  // Primero la red (así las actualizaciones llegan); la caché sirve sin conexión
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response.ok) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          return response;
-        })
-        .catch(() => caches.match(request))
-    );
-    return;
-  }
-
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) return cached;
-        return fetch(request).then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        });
+        }
+        return response;
       })
-    );
-  }
+      .catch(() => caches.match(request, { ignoreSearch: true }))
+  );
 });

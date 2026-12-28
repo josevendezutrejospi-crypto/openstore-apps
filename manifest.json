@@ -1,0 +1,33 @@
+{
+  "name": "OpenStore — Tienda de Apps de Código Abierto",
+  "short_name": "OpenStore",
+  "description": "Catálogo instalable de aplicaciones de código abierto con vista previa en video, logos y enlaces directos de descarga.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F57D0",
+  "theme_color": "#0F57D0",
+  "lang": "es",
+  "categories": ["utilities", "productivity", "shopping"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

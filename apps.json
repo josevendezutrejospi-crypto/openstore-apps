@@ -1,0 +1,153 @@
+{
+  "store": {
+    "name": "OpenStore",
+    "tagline": "Apps de código abierto seleccionadas, verificadas y listas para descargar.",
+    "updatedAt": "2026-12-28"
+  },
+  "apps": [
+    {
+      "id": "vlc-media-player",
+      "name": "VLC Media Player",
+      "developer": "VideoLAN",
+      "category": "Multimedia",
+      "platform": ["Android", "Windows", "Linux", "macOS"],
+      "version": "3.5.7",
+      "size": "38 MB",
+      "license": "GPL-2.0",
+      "featured": true,
+      "icon": "./assets/apps/vlc.svg",
+      "shortDescription": "Reproductor multimedia libre que abre casi cualquier formato de video y audio sin anuncios.",
+      "description": "VLC es un reproductor multimedia gratuito y de código abierto multiplataforma que reproduce la mayoría de los archivos multimedia locales, streams de red y discos sin necesidad de paquetes de códecs adicionales.",
+      "downloadUrl": "https://www.videolan.org/vlc/",
+      "repoUrl": "https://github.com/videolan/vlc",
+      "videoUrl": "",
+      "videoPoster": "",
+      "highlights": [
+        "Sin anuncios ni rastreadores",
+        "Compatible con subtítulos y pistas múltiples",
+        "Reproducción en red y streaming"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "newpipe",
+      "name": "NewPipe",
+      "developer": "TeamNewPipe",
+      "category": "Multimedia",
+      "platform": ["Android"],
+      "version": "0.27.5",
+      "size": "11 MB",
+      "license": "GPL-3.0",
+      "featured": true,
+      "icon": "./assets/apps/newpipe.svg",
+      "shortDescription": "Cliente ligero y privado para ver videos y escuchar audio en segundo plano.",
+      "description": "NewPipe está diseñado para ofrecer una experiencia fluida sin depender de servicios propietarios. Permite reproducción en segundo plano, descargas locales y suscripciones guardadas directamente en tu dispositivo.",
+      "downloadUrl": "https://github.com/TeamNewPipe/NewPipe/releases/latest",
+      "repoUrl": "https://github.com/TeamNewPipe/NewPipe",
+      "videoUrl": "",
+      "videoPoster": "",
+      "highlights": [
+        "Reproducción en segundo plano y ventana flotante",
+        "Suscripciones locales sin necesidad de cuenta",
+        "Interfaz rápida y minimalista"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "developer": "Tien Do Nam",
+      "category": "Utilidades",
+      "platform": ["Android", "iOS", "Windows", "Linux", "macOS"],
+      "version": "1.16.1",
+      "size": "15 MB",
+      "license": "Apache-2.0",
+      "featured": true,
+      "icon": "./assets/apps/localsend.svg",
+      "shortDescription": "Envía archivos y texto entre tus dispositivos por Wi-Fi local, rápido y sin cables.",
+      "description": "LocalSend es una alternativa abierta a AirDrop. Permite compartir fotos, videos, documentos y mensajes de forma cifrada entre teléfonos y computadoras conectados a la misma red local sin pasar por servidores externos.",
+      "downloadUrl": "https://github.com/localsend/localsend/releases/latest",
+      "repoUrl": "https://github.com/localsend/localsend",
+      "videoUrl": "",
+      "videoPoster": "",
+      "highlights": [
+        "Funciona sin internet usando tu red Wi-Fi",
+        "Cifrado HTTPS de extremo a extremo",
+        "Multiplataforma entre móvil y PC"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "bitwarden",
+      "name": "Bitwarden",
+      "developer": "Bitwarden Inc.",
+      "category": "Seguridad",
+      "platform": ["Android", "iOS", "Windows", "Linux", "macOS", "Web"],
+      "version": "2026.12",
+      "size": "24 MB",
+      "license": "GPL-3.0",
+      "featured": false,
+      "icon": "./assets/apps/bitwarden.svg",
+      "shortDescription": "Gestor de contraseñas cifrado de código abierto con sincronización entre dispositivos.",
+      "description": "Guarda, genera y autocompleta contraseñas seguras con cifrado de conocimiento cero. Su código es auditable públicamente y puedes incluso alojar tu propio servidor.",
+      "downloadUrl": "https://bitwarden.com/download/",
+      "repoUrl": "https://github.com/bitwarden/clients",
+      "videoUrl": "",
+      "videoPoster": "",
+      "highlights": [
+        "Generador integrado de contraseñas fuertes",
+        "Sincronización ilimitada entre equipos",
+        "Auditorías de seguridad públicas"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "obsidian-alternativa-joplin",
+      "name": "Joplin",
+      "developer": "Laurent Cozic",
+      "category": "Productividad",
+      "platform": ["Android", "iOS", "Windows", "Linux", "macOS"],
+      "version": "3.1.24",
+      "size": "42 MB",
+      "license": "MIT",
+      "featured": false,
+      "icon": "./assets/apps/joplin.svg",
+      "shortDescription": "Notas, listas y documentos en Markdown con sincronización cifrada y acceso offline.",
+      "description": "Organiza tus ideas, tareas y apuntes en libretas con soporte completo para Markdown, adjuntos, recordatorios y cifrado de extremo a extremo.",
+      "downloadUrl": "https://joplinapp.org/download/",
+      "repoUrl": "https://github.com/laurent22/joplin",
+      "videoUrl": "",
+      "videoPoster": "",
+      "highlights": [
+        "Soporte completo para Markdown y listas",
+        "Acceso sin conexión a todas tus notas",
+        "Sincronización opcional con nube propia"
+      ],
+      "isDemo": true
+    },
+    {
+      "id": "f-droid",
+      "name": "F-Droid",
+      "developer": "F-Droid Limited",
+      "category": "Utilidades",
+      "platform": ["Android"],
+      "version": "1.21.1",
+      "size": "12 MB",
+      "license": "GPL-3.0",
+      "featured": false,
+      "icon": "./assets/apps/fdroid.svg",
+      "shortDescription": "Catálogo comunitario para descubrir e instalar software libre directamente en Android.",
+      "description": "F-Droid es una plataforma de distribución de aplicaciones gratuitas y de código abierto (FOSS) para Android que compila los paquetes desde el código fuente público.",
+      "downloadUrl": "https://f-droid.org/",
+      "repoUrl": "https://gitlab.com/fdroid/fdroidclient",
+      "videoUrl": "",
+      "videoPoster": "",
+      "highlights": [
+        "Apps verificadas y compiladas desde fuente",
+        "Actualizaciones automáticas opcionales",
+        "Totalmente libre de publicidad"
+      ],
+      "isDemo": true
+    }
+  ]
+}

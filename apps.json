@@ -1,10 +1,82 @@
+
 {
-  "store": {
-    "name": "VendezúStorweb",
-    "prefix": "Vendezú",
-    "highlight": "Storweb",
-    "tagline": "Descubre. Explora. Instala.",
-    "updatedAt": "2026-12-28"
-  },
-  "apps": []
+  "apps": [
+    {
+      "id": "bitchord",
+      "name": "BitChord",
+      "version": "1.12",
+      "developer": "Proyecto BitChord",
+      "category": "Música y audio",
+      "license": "GPL-3.0",
+      "platform": "Android",
+      "description": "Un reproductor musical con una experiencia moderna, biblioteca musical y funciones avanzadas de reproducción.",
+      "features": [
+        "Reproducción musical",
+        "Letras sincronizadas",
+        "Automix y transiciones",
+        "Biblioteca musical",
+        "Funciones de reproducción sin conexión"
+      ],
+      "downloadUrl": "https://github.com/",
+      "sourceUrl": "",
+      "openSource": true
+    },
+    {
+      "id": "xuper-hydra",
+      "name": "Xuper Hydra HDR 4KP",
+      "version": "Por confirmar",
+      "developer": "Netxxus",
+      "category": "Entretenimiento",
+      "license": "No confirmada",
+      "platform": "Android y Android TV",
+      "description": "Aplicación audiovisual orientada al entretenimiento y reproducción de contenido multimedia.",
+      "features": [
+        "Experiencia multimedia",
+        "Orientación a televisores Android",
+        "Interfaz de entretenimiento"
+      ],
+      "downloadUrl": "https://github.com/Netxxus/Netxxus-Phantom/releases",
+      "sourceUrl": "https://github.com/Netxxus/Netxxus-Phantom",
+      "openSource": false
+    },
+    {
+      "id": "simpmusic",
+      "name": "SimpMusic",
+      "version": "Por confirmar",
+      "developer": "Maxrave",
+      "category": "Música y audio",
+      "license": "GPL-3.0",
+      "platform": "Android",
+      "description": "Cliente musical de código abierto con reproducción en segundo plano y herramientas para disfrutar de música.",
+      "features": [
+        "Reproducción en segundo plano",
+        "Letras sincronizadas",
+        "Descargas sin conexión",
+        "Android Auto",
+        "SponsorBlock"
+      ],
+      "downloadUrl": "https://github.com/maxrave-dev/SimpMusic/releases",
+      "sourceUrl": "https://github.com/maxrave-dev/SimpMusic",
+      "openSource": true
+    },
+    {
+      "id": "mochy-music",
+      "name": "Mochy Music",
+      "version": "Por confirmar",
+      "developer": "realidkroo",
+      "category": "Música y audio",
+      "license": "GPL-3.0",
+      "platform": "Android",
+      "description": "Reproductor musical FOSS con opciones de personalización y funciones avanzadas de audio.",
+      "features": [
+        "Reproductor musical",
+        "Biblioteca de música",
+        "Personalización",
+        "Compatibilidad con DAC USB"
+      ],
+      "downloadUrl": "https://github.com/realidkroo/Mochy-Music/releases",
+      "sourceUrl": "https://github.com/realidkroo/Mochy-Music",
+      "openSource": true
+    }
+  ]
 }

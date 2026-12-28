@@ -1,11 +1,17 @@
 # VendezúStorweb
 
-Tienda web instalable (PWA) con una interfaz renovada, inspirada en la claridad y organización de la App Store.
+Tienda web instalable (PWA) con una interfaz limpia inspirada en la organización de la App Store y detalles visuales Liquid Glass.
 
 ## Catálogo
-El archivo `apps.json` comienza vacío intencionalmente: se retiraron todas las aplicaciones de ejemplo. Las aplicaciones reales se añadirán cuando se proporcionen sus enlaces y recursos.
+`apps.json` comienza vacío intencionalmente. Se retiraron las aplicaciones de demostración. Las aplicaciones reales se incorporarán cuando se compartan sus enlaces y recursos.
 
-Para agregar una aplicación, añade un objeto al arreglo `apps` en `apps.json` con campos como `id`, `name`, `developer`, `category`, `icon`, `shortDescription`, `description`, `downloadUrl`, `repoUrl` y `platform`.
+## Referencias visuales incorporadas
+- Transparencias tipo cristal y desenfoque sutil en navegación y búsqueda.
+- Tarjetas con profundidad, bordes suaves y estados hover discretos.
+- Transiciones ligeras y animación de apertura de ventanas.
+- Respeto por la preferencia del sistema de reducir movimiento.
+
+Los efectos se usan como acentos; se conserva una base clara y minimalista para no sobrecargar la experiencia.
 
 ## Publicación
-El proyecto conserva su estructura estática y está preparado para GitHub Pages.
+Proyecto estático preparado para GitHub Pages.

@@ -1,15 +1,15 @@
 {
-  "name": "VendezúStorweb — Tu Tienda de Apps de Código Abierto",
+  "name": "VendezúStorweb — Tienda de Apps",
   "short_name": "VendezúStorweb",
-  "description": "Tu tienda de aplicaciones de código abierto instalable como acceso directo (PWA), con logos, videos de referencia y descarga rápida.",
+  "description": "Tienda de aplicaciones instalable con diseño Liquid Glass de iOS 27, logos, vistas previas y enlaces directos de descarga.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#05060b",
-  "theme_color": "#05060b",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "es",
-  "categories": ["utilities", "productivity", "shopping"],
+  "categories": ["utilities", "productivity", "entertainment"],
   "icons": [
     {
       "src": "./assets/icons/icon-192.png",

@@ -1,4 +1,4 @@
-const CACHE = 'vendezustorweb-v11';
+const CACHE = 'vendezustorweb-v12';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './styles.css', './app.js', './apps.json', './manifest.json', './assets/icons/icon-192.png', './assets/icons/logo.png'])));
   self.skipWaiting();

@@ -34,11 +34,24 @@ dialog::backdrop{background:#0007}
 .desc{white-space:pre-line}
 
 /* Vidrio líquido */
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 25% 25%,#3d9bff66,transparent 32%),radial-gradient(circle at 75% 40%,#a855f766,transparent 30%),radial-gradient(circle at 40% 80%,#ff5ca855,transparent 32%);animation:flow 14s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 25% 25%,#3d9bff66,transparent 32%),radial-gradient(circle at 75% 40%,#a855f766,transparent 30%),radial-gradient(circle at 40% 80%,#ff5ca855,transparent 32%);animation:flow 14s ease-in-out infinite alternate;translate:0 var(--y,0)}
 @keyframes flow{to{transform:translate(6%,-5%) rotate(12deg) scale(1.1)}}
 .row,.empty,.search,.get,nav,.close,dialog{background:var(--glass);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid #ffffff38;box-shadow:inset 0 1px 1px #ffffff80,0 8px 24px #0002}
 .row{padding:12px;border-radius:26px;margin-bottom:10px}
-nav i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:99px;background:#88888833;box-shadow:inset 0 1px 1px #fff8;transform:translateX(calc(var(--i)*100%));transition:transform .5s cubic-bezier(.34,1.45,.64,1)}
+nav i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:99px;background:#88888833;box-shadow:inset 0 1px 1px #fff8;transform:translateX(calc(var(--i)*100%)) scale(var(--s,1),calc(2 - var(--s,1)));transition:transform .5s cubic-bezier(.34,1.45,.64,1)}
 nav button{position:relative}nav button[aria-current]{background:none}
 button,.get{transition:scale .25s cubic-bezier(.34,1.6,.64,1)}button:active,.get:active{scale:.94}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+nav{touch-action:none;user-select:none}nav button{pointer-events:none}
+nav.drag i{transition:scale .2s,transform .08s linear;scale:1.12;background:#ffffff2e}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bento article{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;min-height:200px;padding:16px;border-radius:28px;background:var(--glass);border:1px solid #ffffff38;box-shadow:inset 0 1px 1px #ffffff80,0 8px 24px #0002}
+.bento article>button{text-align:left}.bento b{display:block;margin-top:12px}
+.bento article:first-child{grid-column:1/-1}.bento article:first-child .icon{width:96px;height:96px}
+.icon{background:#1c1c28}
+.skel{animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.4}}
+.soon{text-align:center;margin:28px 0;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.8}footer button{color:var(--blue)}
+.primary{display:block;width:100%;margin:16px 0;padding:15px;border-radius:99px;background:#0066e0;color:#fff;font-weight:700}
+.big{width:96px;margin:18px auto;display:block;border-radius:23%}

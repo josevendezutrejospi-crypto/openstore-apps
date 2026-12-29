@@ -36,7 +36,9 @@ function render() {
   if (failed) body = empty('No se pudo cargar el catálogo', 'Revisa que apps.json esté bien escrito.');
   else if (!body) body = empty(tab === 'juegos' ? 'Aún no hay juegos' : 'Aún no hay apps', 'Cuando agregues una, aparecerá aquí.');
   view.innerHTML = `<header><div>${tab === 'hoy' ? `<small>${date}</small>` : ''}<h1>${names[tab]}</h1></div><button id="install" aria-label="Instalar la tienda"><img class="me" src="./assets/icons/icon-192.png" alt=""></button></header>${body}`;
-  tabs.innerHTML = Object.keys(names).map(k => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24">${icons[k]}</svg>${names[k]}</button>`).join('');
+  if (!tabs.firstChild) tabs.innerHTML = '<i></i>' + Object.keys(names).map(k => `<button data-tab="${k}"><svg viewBox="0 0 24 24">${icons[k]}</svg>${names[k]}</button>`).join('');
+  tabs.querySelectorAll('button').forEach(b => b.toggleAttribute('aria-current', b.dataset.tab === tab));
+  tabs.style.setProperty('--i', Object.keys(names).indexOf(tab));
   if (tab === 'buscar') search('');
 }
 

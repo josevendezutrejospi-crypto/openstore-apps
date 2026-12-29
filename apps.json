@@ -1,1 +1,55 @@
-{"apps":[]}
+{
+  "apps": [
+    {
+      "id": "bitchord",
+      "name": "BitChord",
+      "type": "app",
+      "featured": false,
+      "category": "Música",
+      "subtitle": "Música para Android",
+      "developer": "TeamBitChord",
+      "description": "Aplicación de música para Android. Descarga la versión universal.",
+      "icon": "./assets/apps/bitchord.png",
+      "cover": "",
+      "screenshots": [],
+      "downloadUrl": "https://github.com/TeamBitChord/BitChord/releases/download/v1.12/BitChord-v1.12.apk",
+      "version": "1.12",
+      "size": "86,2 MB",
+      "license": "Ver repositorio"
+    },
+    {
+      "id": "simpmusic",
+      "name": "SimpMusic",
+      "type": "app",
+      "featured": false,
+      "category": "Música",
+      "subtitle": "Reproductor de música",
+      "developer": "maxrave-dev",
+      "description": "Reproductor de música de código abierto. Edición FOSS universal.",
+      "icon": "./assets/apps/simpmusic.png",
+      "cover": "",
+      "screenshots": [],
+      "downloadUrl": "https://github.com/maxrave-dev/SimpMusic/releases/download/v2.9.0/SimpMusic-foss-universal-release.apk",
+      "version": "2.9.0",
+      "size": "54,8 MB",
+      "license": "GPL-3.0"
+    },
+    {
+      "id": "mochy",
+      "name": "Mochy Music",
+      "type": "app",
+      "featured": false,
+      "category": "Música",
+      "subtitle": "Música de código abierto",
+      "developer": "realidkroo",
+      "description": "Aplicación de música de código abierto. Edición FOSS universal.",
+      "icon": "https://mochy.fun/assets/img/logo.svg",
+      "cover": "",
+      "screenshots": [],
+      "downloadUrl": "https://github.com/realidkroo/Mochy-Music/releases/download/mochy-10.6.7/app-universal-foss-release.apk",
+      "version": "10.6.7",
+      "size": "54,2 MB",
+      "license": "GPL-3.0"
+    }
+  ]
+}

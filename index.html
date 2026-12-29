@@ -1,17 +1,124 @@
 <!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VendezúStorweb</title>
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./assets/icons/favicon.png">
-<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css">
-</head><body>
-<main id="view"></main>
-<nav id="tabs" aria-label="Secciones"></nav>
-<dialog id="sheet"></dialog>
-<script src="./app.js"></script>
-</body></html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VendezúStorweb — Tienda de Apps</title>
+  <meta name="description" content="VendezúStorweb: tu tienda de aplicaciones instalable con estilo Liquid Glass de iOS 27, logos, vistas previas y descarga directa." />
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="VendezúStorweb" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('vs-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        var g = localStorage.getItem('vs-glass');
+        if (g !== null && !isNaN(Number(g))) {
+          document.documentElement.style.setProperty('--glass-level', String(Math.max(0, Math.min(100, Number(g))) / 100));
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- iOS 27 scroll-edge uniform floating top toolbar -->
+  <header class="topbar" id="topbar" aria-label="Barra superior">
+    <div class="topbar-inner">
+      <button type="button" class="topbar-brand" id="topbar-home" aria-label="Ir a Hoy">
+        <img src="./assets/icons/logo.png" alt="" width="24" height="24" class="topbar-logo" />
+        <span class="topbar-title" id="topbar-title">Hoy</span>
+      </button>
+      <button type="button" class="glass-circle topbar-settings" id="open-settings-top" aria-label="Apariencia e instalación" title="Apariencia e instalación">
+        <img src="./assets/icons/icon-192.png" alt="VendezúStorweb" width="32" height="32" />
+      </button>
+    </div>
+  </header>
+
+  <main id="view" class="page"></main>
+
+  <!-- iOS 27 Floating Liquid Glass Dock: Tab Capsule + Detached Search Circle -->
+  <div class="dock" id="dock">
+    <nav class="tab-capsule glass" id="tabs" aria-label="Navegación principal">
+      <span class="tab-lens" id="tab-lens" aria-hidden="true"></span>
+      <button type="button" class="tab-btn" data-tab="hoy" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="4" />
+          <path d="M8.5 8.5h7M8.5 12.5h5" />
+          <circle cx="14.5" cy="16" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Hoy</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="apps">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3.2 8.5 4.6L12 12.4 3.5 7.8 12 3.2Z" />
+          <path d="m3.5 12.4 8.5 4.6 8.5-4.6" />
+          <path d="m3.5 16.6 8.5 4.6 8.5-4.6" />
+        </svg>
+        <span>Apps</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="categorias">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2.2" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2.2" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2.2" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="2.2" />
+        </svg>
+        <span>Categorías</span>
+      </button>
+    </nav>
+
+    <button type="button" class="search-fab glass" id="search-fab" aria-label="Buscar apps" title="Buscar">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.8" />
+        <path d="m16.2 16.2 4.3 4.3" />
+      </svg>
+    </button>
+
+    <!-- Morphing Floating Search Bar -->
+    <form class="dock-search glass hidden" id="dock-search-form" role="search" onsubmit="return false;">
+      <svg class="dock-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.8" />
+        <path d="m16.2 16.2 4.3 4.3" />
+      </svg>
+      <input
+        type="search"
+        id="dock-search-input"
+        class="dock-search-input"
+        placeholder="Buscar apps, categorías o licencias"
+        autocomplete="off"
+        enterkeyhint="search"
+        aria-label="Buscar aplicaciones"
+      />
+      <button type="button" class="dock-search-clear hidden" id="dock-search-clear" aria-label="Limpiar búsqueda">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.22" stroke="none" />
+          <path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6" />
+        </svg>
+      </button>
+      <button type="button" class="dock-search-close" id="dock-search-close" aria-label="Cerrar búsqueda">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m7 7 10 10M17 7 7 17" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Product Page / Settings / Legal Native Sheet -->
+  <dialog id="sheet" class="sheet" aria-modal="true"></dialog>
+
+  <div class="toast glass hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

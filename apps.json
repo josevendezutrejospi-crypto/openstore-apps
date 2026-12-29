@@ -50,6 +50,23 @@
    "version": "10.6.7",
    "size": "54,2 MB",
    "license": "GPL-3.0"
+  },
+  {
+   "id": "xuper-hydra",
+   "name": "Xuper Hydra HDR 4KP",
+   "type": "app",
+   "featured": false,
+   "category": "Entretenimiento",
+   "subtitle": "TV y streaming · edición TV",
+   "developer": "Netxxus",
+   "description": "Edición con interfaz de TV para Android y Android TV. Verifica los permisos y la fuente antes de instalar.",
+   "icon": "./xuper-hydra-placeholder.svg",
+   "cover": "",
+   "screenshots": [],
+   "downloadUrl": "https://github.com/Netxxus/Netxxus-Phantom/releases/download/NetxxusPhantom/Xuper.Hydra.HDR.4KP.apk",
+   "version": "HDR 4KP",
+   "size": "34,3 MB",
+   "license": "Ver repositorio"
   }
  ]
 }

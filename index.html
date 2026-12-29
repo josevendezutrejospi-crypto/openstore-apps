@@ -1,37 +1,103 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#080910"><meta name="description" content="VendezúStorweb: descubre aplicaciones abiertas y descárgalas desde sus fuentes oficiales.">
-  <title>VendezúStorweb — Tu tienda de apps</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="VendezúStorweb: descubre aplicaciones, herramientas abiertas y descargas directas.">
+  <title>VendezúStorweb — Descubre algo nuevo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <header class="topbar glass">
-    <a class="brand" href="#inicio" aria-label="VendezúStorweb inicio"><span class="brand-mark">V</span><span>Vendezú<span class="brand-accent">Storweb</span></span></a>
-    <nav class="desktop-nav"><a class="active" href="#inicio">Descubrir</a><a href="#catalogo">Aplicaciones</a><a href="#acerca">Acerca de</a></nav>
-    <button class="icon-button search-toggle" id="searchToggle" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VendezúStorweb, inicio">
+      <span class="brand-mark">V<span class="brand-spark">✦</span></span>
+      <span class="brand-name">Vendezú<span>Storweb</span></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-button theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">☼</button>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noopener">Código abierto <span>↗</span></a>
+    </div>
   </header>
-  <main id="inicio">
+
+  <main>
     <section class="hero">
-      <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> UNA NUEVA FORMA DE DESCUBRIR APPS</div>
-        <h1>Tu próximo<br><span>gran descubrimiento.</span></h1>
-        <p>Aplicaciones seleccionadas, experiencias cuidadas y descargas desde sus fuentes oficiales. Todo en un solo lugar.</p>
-        <a class="primary-button" href="#catalogo">Explorar aplicaciones <span>↗</span></a>
-        <div class="hero-proof"><span class="proof-icon">⌘</span><span>Proyectos independientes</span><i></i><span>Descargas oficiales</span></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> TU UNIVERSO DE APLICACIONES</div>
+        <h1>Descubre apps.<br><span>Haz más.</span></h1>
+        <p>Una selección cuidada de aplicaciones y herramientas. Explora, conoce su origen y descarga desde sus fuentes.</p>
+        <a class="hero-cta" href="#explore">Explorar aplicaciones <span>↗</span></a>
+        <div class="hero-proof"><span class="proof-avatars"><i>V</i><i>⌘</i><i>✦</i></span><span>Software seleccionado · Fuentes transparentes</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-tile"><div class="hero-v">V</div><div class="tile-caption">OPEN SOURCE<br><b>APP COLLECTION</b></div></div><div class="floating-chip chip-one">✦ <span>Curado con criterio</span></div><div class="floating-chip chip-two">⌁ <span>Liquid interface</span></div></div>
+      <div class="hero-art" aria-label="Ilustración abstracta de cristal">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="glass-tile tile-back">⌘</div>
+        <div class="glass-tile tile-front"><span class="tile-v">V</span><span class="tile-star">✦</span></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-chip chip-top"><span>✧</span> OPEN SOURCE</div>
+        <div class="float-chip chip-bottom"><span>↯</span> DESCARGAS DIRECTAS</div>
+      </div>
     </section>
-    <section class="section-head" id="catalogo"><div><div class="eyebrow">CATÁLOGO</div><h2>Explora aplicaciones</h2><p>Una selección de proyectos para descubrir.</p></div><div class="catalog-controls"><label class="searchbox" id="searchBox"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Buscar apps..." aria-label="Buscar aplicaciones"></label><select id="categoryFilter" aria-label="Filtrar por categoría"><option value="all">Todas las categorías</option><option value="music">Música</option><option value="entertainment">Entretenimiento</option></select></div></section>
-    <div class="category-row"><button class="filter-chip selected" data-filter="all">Todas</button><button class="filter-chip" data-filter="music">Música</button><button class="filter-chip" data-filter="entertainment">Entretenimiento</button></div>
+
+    <section class="quick-stats" aria-label="Características">
+      <div><span class="stat-icon">⌘</span><span><b>Curado</b><small>Apps seleccionadas</small></span></div>
+      <div><span class="stat-icon">◈</span><span><b>Transparente</b><small>Fuentes y licencias</small></span></div>
+      <div><span class="stat-icon">↯</span><span><b>Sin rodeos</b><small>Enlaces de descarga</small></span></div>
+    </section>
+
+    <section class="section-heading" id="explore">
+      <div><div class="eyebrow">BIBLIOTECA</div><h2>Explora aplicaciones</h2><p>Encuentra tu próxima herramienta favorita.</p></div>
+      <div class="view-switch" aria-label="Vista"><button class="active" id="gridView" title="Vista de cuadrícula">▦</button><button id="listView" title="Vista de lista">☷</button></div>
+    </section>
+
+    <section class="toolbar">
+      <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar aplicaciones..." autocomplete="off"><kbd>/</kbd></label>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="Todos">Todo</button>
+        <button class="filter" data-filter="Música">Música</button>
+        <button class="filter" data-filter="Entretenimiento">Entretenimiento</button>
+        <button class="filter" data-filter="Herramientas">Herramientas</button>
+        <button class="filter" data-filter="Favoritos">♡ Favoritos</button>
+      </div>
+    </section>
+
+    <section class="featured-strip">
+      <div class="featured-label"><span class="featured-star">✦</span><span><b>Selección destacada</b><small>Una experiencia para descubrir</small></span></div>
+      <div class="featured-note">Explora las fichas para consultar detalles, compatibilidad y origen.</div>
+      <a href="#appGrid">Ver biblioteca <span>→</span></a>
+    </section>
+
     <section class="app-grid" id="appGrid" aria-live="polite"></section>
-    <section class="about glass" id="acerca"><div class="about-symbol">V</div><div><div class="eyebrow">VENDEZÚSTORWEB</div><h2>Descubre. Elige. Disfruta.</h2><p>Priorizamos proyectos con información clara y enlaces de descarga atribuibles a sus desarrolladores. Verifica siempre la fuente y los permisos antes de instalar una APK.</p></div></section>
+    <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No encontramos resultados</h3><p>Prueba con otro nombre o categoría.</p><button id="clearSearch">Limpiar búsqueda</button></div>
+
+    <section class="trust-panel">
+      <div class="trust-symbol">◇</div><div><h3>Descarga con confianza.</h3><p>Consulta el origen, la licencia y los datos de cada aplicación antes de instalarla. Las descargas deben proceder de fuentes verificables.</p></div>
+      <a href="#about">Nuestra filosofía <span>↗</span></a>
+    </section>
+
+    <section class="about" id="about"><div class="eyebrow">NUESTRA FILOSOFÍA</div><h2>Software que merece<br><span>un lugar en tu pantalla.</span></h2><p>VendezúStorweb reúne herramientas útiles, proyectos abiertos y aplicaciones seleccionadas. Priorizamos información clara, enlaces de origen y una experiencia sencilla.</p></section>
   </main>
-  <nav class="bottom-dock glass" aria-label="Navegación principal"><a class="dock-item selected" href="#inicio"><span>⌂</span><small>Inicio</small></a><a class="dock-item" href="#catalogo"><span>▦</span><small>Apps</small></a><a class="dock-item" href="#acerca"><span>ⓘ</span><small>Info</small></a></nav>
-  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="app-modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><div id="modalContent"></div></section></div>
-  <footer>© <span id="year"></span> VendezúStorweb <span>·</span> Hecho para descubrir buenas aplicaciones.</footer>
-  <script src="apps.js"></script><script src="app.js"></script>
-</body></html>
+
+  <footer><a class="footer-brand" href="#">Vendezú<span>Storweb</span></a><span>Explora · Descarga · Disfruta</span><span>© 2026 VendezúStorweb</span></footer>
+
+  <nav class="dock" aria-label="Navegación principal">
+    <a class="dock-item selected" href="#"><span>⌂</span><small>Inicio</small></a>
+    <a class="dock-item" href="#explore"><span>▦</span><small>Apps</small></a>
+    <button class="dock-item" id="dockFavorites"><span>♡</span><small>Guardados</small></button>
+    <a class="dock-item" href="#about"><span>◉</span><small>Acerca</small></a>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <article class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+      <div id="modalContent"></div>
+    </article>
+  </div>
+  <script src="apps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

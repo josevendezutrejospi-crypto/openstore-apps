@@ -1,7 +1,37 @@
-/* Catálogo inicial: mantener aquí únicamente las apps aprobadas por el propietario. */
-window.APP_CATALOG = [
- {id:'bitchord',name:'BitChord',version:'v1.12',category:'music',categoryLabel:'Música',platform:'Android 8.0+',license:'Código abierto',description:'Reproductor de música con reproducción de alta calidad, letras sincronizadas y controles avanzados. Proyecto oficial TeamBitChord.',icon:'https://www.google.com/s2/favicons?domain=bitchord.app&sz=128',download:'https://github.com/TeamBitChord/BitChord/releases/latest/download/BitChord-v1.12.apk',source:'https://github.com/TeamBitChord/BitChord',notes:'La descarga universal incluye todas las arquitecturas. Para la mayoría de teléfonos modernos también existe una versión arm64 más ligera en la web oficial.'},
- {id:'xuper-hydra',name:'Xuper Hydra HDR 4KP',version:'Edición TV · APK original',category:'entertainment',categoryLabel:'Entretenimiento',platform:'Android / Android TV',license:'Fuente del desarrollador',description:'Edición con interfaz de televisión que el propietario ya probó en Android. Se conserva el APK HDR 4KP solicitado; no se sustituye por una edición móvil.',icon:'https://www.google.com/s2/favicons?domain=netxxus.online&sz=128',download:'https://github.com/Netxxus/Netxxus-Phantom/releases/download/NetxxusPhantom/Xuper.Hydra.HDR.4KP.apk',source:'https://github.com/Netxxus/Netxxus-Phantom',notes:'El desarrollador distribuye varias ediciones y no hay garantía de funcionamiento sin VPN o de compatibilidad en todos los modelos. Esta ficha conserva el archivo exacto solicitado; verifica su procedencia antes de instalar.'},
- {id:'simpmusic',name:'SimpMusic',version:'Última versión · Universal',category:'music',categoryLabel:'Música',platform:'Android',license:'GPL-3.0 · Código abierto',description:'Cliente de música de código abierto con letras sincronizadas, biblioteca personal, ecualizador y funciones de reproducción.',icon:'https://www.google.com/s2/favicons?domain=simpmusic.org&sz=128',download:'https://github.com/maxrave-dev/SimpMusic/releases/latest/download/SimpMusic-full-universal-release.apk',source:'https://github.com/maxrave-dev/SimpMusic',notes:'La versión universal es más grande, pero reúne varias arquitecturas. Comprueba la página oficial si el nombre del archivo cambia en una futura publicación.'},
- {id:'mochy-music',name:'Mochy Music',version:'Enlace por verificar',category:'music',categoryLabel:'Música',platform:'Android',license:'FOSS',description:'Aplicación de música que el propietario incluyó en el catálogo. El enlace directo original debe verificarse antes de habilitar la descarga.',icon:'https://www.google.com/s2/favicons?domain=github.com&sz=128',download:null,source:'https://github.com/realidkroo/Mochy-Music',notes:'No se activa un botón de descarga que pueda terminar en un repositorio o en un archivo equivocado. Añade aquí el enlace directo al APK verificado.'}
+/* Catálogo: solo aplicaciones compartidas por el propietario.
+   Completa downloadUrl con enlaces directos y estables al APK. */
+window.VENDEZU_APPS = [
+  {
+    id:"xuper-hydra", name:"Xuper Hydra HDR 4KP", developer:"Netxxus",
+    category:"Entretenimiento", version:"HDR 4KP · edición TV", size:"≈ 35–39 MB (referencia del propietario)",
+    platform:"Android · Android TV", architecture:"Por verificar en el APK publicado",
+    license:"Por verificar", source:"https://github.com/Netxxus/Netxxus-Phantom",
+    downloadUrl:"https://github.com/Netxxus/Netxxus-Phantom/releases/download/NetxxusPhantom/Xuper.Hydra.HDR.4KP.apk",
+    iconUrl:"", featured:true, openSource:false,
+    description:"Edición con interfaz de TV que el propietario ya ha probado en Android. Se prioriza esta experiencia y no se sustituye por una edición móvil. La disponibilidad sin VPN depende del servicio y de la versión activa.",
+    notes:"La URL apunta al asset de la versión HDR 4KP solicitada. Comprueba que el enlace siga activo y que el APK sea el archivo correcto antes de publicarlo."
+  },
+  {
+    id:"bitchord", name:"BitChord", developer:"Proyecto BitChord",
+    category:"Música", version:"v1.12 (enlace anterior)", size:"Por confirmar",
+    platform:"Android", architecture:"Por verificar", license:"Por verificar",
+    source:"", downloadUrl:"", iconUrl:"", featured:false, openSource:false,
+    description:"Aplicación de música compartida anteriormente. La ficha queda preparada; falta un enlace directo permanente y verificar la fuente oficial."
+  },
+  {
+    id:"simpmusic", name:"SimpMusic", developer:"maxrave-dev",
+    category:"Música", version:"Universal release (enlace anterior)", size:"Por confirmar",
+    platform:"Android", architecture:"Universal", license:"GPL-3.0",
+    source:"https://github.com/maxrave-dev/SimpMusic", downloadUrl:"", iconUrl:"",
+    featured:false, openSource:true,
+    description:"Reproductor de música para Android con funciones de letras y reproducción, entre otras. Falta configurar un enlace directo estable al APK."
+  },
+  {
+    id:"mochy-music", name:"Mochy Music", developer:"realidkroo",
+    category:"Música", version:"FOSS universal release (enlace anterior)", size:"Por confirmar",
+    platform:"Android", architecture:"Universal (asset indicado)", license:"GPL-3.0",
+    source:"https://github.com/realidkroo/Mochy-Music", downloadUrl:"", iconUrl:"",
+    featured:false, openSource:true,
+    description:"Aplicación de música compartida anteriormente. Falta verificar el último APK y añadir un enlace directo permanente."
+  }
 ];

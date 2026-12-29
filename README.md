@@ -1,26 +1,28 @@
-# VendezúStorweb
+# VendezúStorweb v2 — Hybrid Apple × Play Store
 
-Tienda web estática responsive con estética oscura Liquid Glass, navegación inferior tipo píldora y fichas de aplicaciones.
+Rediseño responsive con estética Liquid Glass sobria, portada editorial, navegación inferior flotante, catálogo, búsqueda, filtros, favoritos, vista de lista/cuadrícula, fichas detalladas y selector de tema.
 
 ## Implementación
 1. Descomprime el ZIP.
-2. Copia `index.html`, `styles.css`, `app.js` y `apps.js` a la raíz del repositorio (o conserva la carpeta completa).
-3. Configura el repositorio para publicar el directorio raíz (GitHub Pages: Settings → Pages → Deploy from a branch → `/ (root)`).
-4. Abre `index.html` localmente para una prueba rápida o usa un servidor estático.
+2. Copia `index.html`, `styles.css`, `app.js` y `apps.js` a la raíz de tu repositorio (o adapta las rutas si usas otra estructura).
+3. Publica con GitHub Pages u otro hosting estático.
 
-No requiere Node, compilación ni dependencias.
+No requiere framework ni proceso de compilación.
 
-## Editar catálogo
-Modifica `apps.js`. Cada objeto contiene `name`, `description`, `category`, `icon`, `download`, `source` y notas. Usa siempre URLs directas al archivo APK en `download`; nunca pongas la URL de un repositorio como descarga. Si no tienes un enlace directo verificado, deja `download: null` y se mostrará como pendiente.
+## Catálogo y enlaces
+Edita `apps.js`. Cada aplicación tiene `downloadUrl`, `source`, `iconUrl`, `license`, `platform`, `architecture`, etc.
+- `downloadUrl` debe ser la URL directa y permanente del APK, no la página del repositorio.
+- Si no hay enlace verificado, déjalo vacío: el botón aparecerá deshabilitado.
+- `iconUrl` puede apuntar al icono original de la app. No se generan iconos ficticios; si está vacío se muestra una abreviatura provisional.
+- Verifica que cada APK proceda de la fuente oficial y comprueba su SHA-256 antes de publicarlo.
 
-## Notas de distribución
-- Los iconos se cargan desde favicons de los dominios oficiales como aproximación visual; reemplaza `icon` por la URL directa del icono oficial de cada proyecto cuando dispongas de ella.
-- Xuper Hydra conserva el asset `Xuper.Hydra.HDR.4KP.apk` que solicitó el propietario. El proyecto no puede garantizar que funcione sin VPN ni en todos los teléfonos: eso depende del proveedor y de la versión distribuida.
-- El enlace de Mochy Music queda deshabilitado hasta verificar el APK directo. No se debe presentar un enlace de repositorio como botón de descarga.
-- Verifica licencias, permisos, hashes y procedencia de APK antes de redistribuirlos.
+## Nota sobre Xuper Hydra
+Se incluye el enlace directo del asset `Xuper.Hydra.HDR.4KP.apk` del repositorio Netxxus-Phantom, que puede cambiar o dejar de estar disponible. Comprueba el archivo y su compatibilidad antes de anunciarlo como descarga recomendada. La web no puede garantizar funcionamiento sin VPN ni compatibilidad universal.
 
-## Estructura
-- `index.html`: estructura de la tienda.
-- `styles.css`: diseño responsive Liquid Glass.
-- `apps.js`: catálogo editable.
-- `app.js`: renderizado, filtros, búsqueda y modal.
+## Funcionalidades
+- Búsqueda por nombre, desarrollador, categoría y descripción.
+- Categorías y filtro de favoritos.
+- Favoritos guardados localmente en el navegador.
+- Fichas con plataforma, versión, tamaño, licencia, arquitectura y fuente.
+- Enlace de descarga en nueva pestaña; el navegador/Android puede pedir confirmación.
+- Tema claro/oscuro y diseño adaptativo para móvil, tablet y escritorio.

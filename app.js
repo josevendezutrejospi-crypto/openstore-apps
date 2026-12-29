@@ -1,58 +1,24 @@
 (() => {
-  const apps = window.VENDEZU_APPS || [];
-  const $ = (s, root=document) => root.querySelector(s);
-  const grid = $("#appGrid"), search = $("#searchInput"), empty = $("#emptyState");
-  let activeFilter = "Todos", favorites = new Set(JSON.parse(localStorage.getItem("vendezustorweb-favs") || "[]"));
-  let listMode = false;
-
-  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const iconMarkup = app => app.iconUrl ? `<img src="${safe(app.iconUrl)}" alt="" loading="lazy" onerror="this.remove()">` : `<span>${safe(app.name.split(/[\s-]/).map(x=>x[0]||"").slice(0,2).join("").toUpperCase())}</span>`;
-  const matches = app => {
-    const q = search.value.trim().toLowerCase();
-    const text = [app.name,app.developer,app.category,app.description].join(" ").toLowerCase();
-    return (!q || text.includes(q)) && (activeFilter==="Todos" || (activeFilter==="Favoritos" ? favorites.has(app.id) : app.category===activeFilter));
-  };
-  function render(){
-    const shown = apps.filter(matches);
-    grid.classList.toggle("list-view",listMode);
-    grid.innerHTML = shown.map(app => `<article class="app-card">
-      <div class="card-top"><div class="app-icon">${iconMarkup(app)}</div><div class="app-meta"><h3>${safe(app.name)}</h3><p>${safe(app.developer)} · ${safe(app.category)}</p></div>
-      <button class="favorite ${favorites.has(app.id)?"saved":""}" data-fav="${safe(app.id)}" aria-label="Guardar ${safe(app.name)}">${favorites.has(app.id)?"♥":"♡"}</button></div>
-      <p class="card-desc">${safe(app.description)}</p>
-      <div class="card-tags"><span class="tag">${safe(app.platform || "Android")}</span><span class="tag neutral">${app.openSource?"Código abierto":"Fuente externa"}</span></div>
-      <div class="card-footer"><small>${safe(app.version || "Versión por confirmar")}</small><button class="details-btn" data-detail="${safe(app.id)}">Detalles <span>↗</span></button></div>
-    </article>`).join("");
-    empty.classList.toggle("hidden",shown.length>0);
-    grid.classList.toggle("hidden",shown.length===0);
-  }
-  function openDetails(id){
-    const app = apps.find(a=>a.id===id); if(!app) return;
-    $("#modalContent").innerHTML = `<div class="detail-head"><div class="app-icon">${iconMarkup(app)}</div><div><h2 id="detailTitle">${safe(app.name)}</h2><p>${safe(app.developer)} · ${safe(app.category)}</p></div></div>
-      <p class="detail-desc">${safe(app.description)}</p>
-      <div class="detail-facts"><div class="fact"><small>Versión</small><b>${safe(app.version||"Por confirmar")}</b></div><div class="fact"><small>Tamaño</small><b>${safe(app.size||"Por confirmar")}</b></div><div class="fact"><small>Plataforma</small><b>${safe(app.platform||"Android")}</b></div></div>
-      <div class="detail-section"><h4>Compatibilidad y arquitectura</h4><p>${safe(app.architecture||"Por verificar")}.</p></div>
-      <div class="detail-section"><h4>Licencia y origen</h4><p>${safe(app.license||"Por verificar")} · ${app.source?`<a href="${safe(app.source)}" target="_blank" rel="noopener">Consultar fuente ↗</a>`:"Fuente oficial pendiente de confirmar."}</p></div>
-      ${app.notes?`<div class="detail-section"><h4>Nota</h4><p>${safe(app.notes)}</p></div>`:""}
-      <button class="download-cta" id="downloadNow" ${app.downloadUrl?"":"disabled"}>${app.downloadUrl?"↓ Descargar APK":"Enlace directo pendiente"}</button>
-      <p class="download-hint">${app.downloadUrl?"Se abrirá el enlace del archivo en tu navegador. El navegador puede pedir confirmación.":"No se enviará a una página de repositorio ni se inventará un enlace de descarga."}</p>`;
-    $("#modalBackdrop").classList.remove("hidden");
-    const dl = $("#downloadNow");
-    if(app.downloadUrl) dl.addEventListener("click",()=>window.open(app.downloadUrl,"_blank","noopener,noreferrer"));
-  }
-  grid.addEventListener("click",e=>{
-    const fav=e.target.closest("[data-fav]"); if(fav){const id=fav.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);localStorage.setItem("vendezustorweb-favs",JSON.stringify([...favorites]));render();return;}
-    const detail=e.target.closest("[data-detail]"); if(detail) openDetails(detail.dataset.detail);
-  });
-  $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();});
-  search.addEventListener("input",render);
-  $("#clearSearch").addEventListener("click",()=>{search.value="";activeFilter="Todos";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="Todos"));render();});
-  $("#modalClose").addEventListener("click",()=>$("#modalBackdrop").classList.add("hidden"));
-  $("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")e.currentTarget.classList.add("hidden");});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#modalBackdrop").classList.add("hidden");if(e.key==="/" && !["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus();}});
-  $("#gridView").addEventListener("click",()=>{listMode=false;$("#gridView").classList.add("active");$("#listView").classList.remove("active");render();});
-  $("#listView").addEventListener("click",()=>{listMode=true;$("#listView").classList.add("active");$("#gridView").classList.remove("active");render();});
-  $("#dockFavorites").addEventListener("click",()=>{activeFilter="Favoritos";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="Favoritos"));document.querySelector("#explore").scrollIntoView({behavior:"smooth"});render();});
-  $("#themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light-mode");localStorage.setItem("vendezustorweb-theme",document.body.classList.contains("light-mode")?"light":"dark");});
-  if(localStorage.getItem("vendezustorweb-theme")==="light")document.body.classList.add("light-mode");
-  render();
+ const apps=window.VENDEZU_APPS||[], $=s=>document.querySelector(s);
+ const grid=$("#appGrid"),search=$("#searchInput"),empty=$("#emptyState"),dock=$("#liquidDock"),liquid=$("#dockLiquid");
+ let filter="Todos",saved=new Set(JSON.parse(localStorage.getItem("vendezustorweb-saved")||"[]"));
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const initials=a=>a.name.split(/[\s-]+/).map(x=>x[0]||"").slice(0,2).join("").toUpperCase();
+ const icon=a=>a.iconUrl?`<img src="${esc(a.iconUrl)}" alt="" loading="lazy" onerror="this.remove()">`:`<span>${esc(initials(a))}</span>`;
+ function filtered(){let q=search.value.trim().toLowerCase();return apps.filter(a=>(!q||[a.name,a.developer,a.category,a.description].join(" ").toLowerCase().includes(q))&&(filter==="Todos"|| (filter==="Favoritos"?saved.has(a.id):a.category===filter)));}
+ function render(){let list=filtered();grid.innerHTML=list.map(a=>`<article class="app-card"><div class="app-icon">${icon(a)}</div><div class="app-info"><h3>${esc(a.name)}</h3><p>${esc(a.developer)} · ${esc(a.category)}</p><div class="app-description">${esc(a.description)}</div></div><div class="app-side"><button class="get-button ${a.downloadUrl?"":"disabled"}" data-get="${esc(a.id)}">${a.downloadUrl?"Obtener":"Detalles"}</button><button class="save-button ${saved.has(a.id)?"saved":""}" data-save="${esc(a.id)}" aria-label="Guardar">${saved.has(a.id)?"♥":"♡"}</button><small>${esc(a.version||"Versión por confirmar")}</small></div><button class="card-open" data-detail="${esc(a.id)}" aria-label="Ver detalles de ${esc(a.name)}"></button></article>`).join("");empty.classList.toggle("hidden",list.length>0);grid.classList.toggle("hidden",!list.length);}
+ function detail(id){let a=apps.find(x=>x.id===id);if(!a)return;$("#modalContent").innerHTML=`<div class="modal-heading"><div class="app-icon">${icon(a)}</div><div><h2 id="detailTitle">${esc(a.name)}</h2><p>${esc(a.developer)} · ${esc(a.category)}</p></div></div><p class="modal-description">${esc(a.description)}</p><div class="modal-facts"><div class="modal-fact"><small>Versión</small><b>${esc(a.version||"Por confirmar")}</b></div><div class="modal-fact"><small>Tamaño</small><b>${esc(a.size||"Por confirmar")}</b></div><div class="modal-fact"><small>Plataforma</small><b>${esc(a.platform||"Android")}</b></div></div><div class="modal-block"><h4>Compatibilidad</h4><p>${esc(a.architecture||"Por verificar")}</p></div><div class="modal-block"><h4>Licencia y origen</h4><p>${esc(a.license||"Por verificar")} · ${a.source?`<a href="${esc(a.source)}" target="_blank" rel="noopener">Consultar fuente ↗</a>`:"Fuente oficial pendiente de confirmar."}</p></div>${a.notes?`<div class="modal-block"><h4>Nota</h4><p>${esc(a.notes)}</p></div>`:""}<button class="modal-download" id="modalDownload" ${a.downloadUrl?"":"disabled"}>${a.downloadUrl?"Descargar APK ↓":"Descarga directa pendiente"}</button><p class="modal-hint">${a.downloadUrl?"Se abrirá el enlace del archivo. El navegador puede pedir confirmación.":"No se enviará a una página de repositorio ni se inventará un enlace."}</p>`;$("#modalBackdrop").classList.remove("hidden");if(a.downloadUrl)$("#modalDownload").onclick=()=>window.open(a.downloadUrl,"_blank","noopener,noreferrer");}
+ grid.addEventListener("click",e=>{let s=e.target.closest("[data-save]");if(s){let id=s.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem("vendezustorweb-saved",JSON.stringify([...saved]));render();return;}let g=e.target.closest("[data-get]");if(g){let a=apps.find(x=>x.id===g.dataset.get);if(a?.downloadUrl)window.open(a.downloadUrl,"_blank","noopener,noreferrer");else detail(g.dataset.get);return;}let d=e.target.closest("[data-detail]");if(d)detail(d.dataset.detail);});
+ $("#filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("selected",x===b));render();});
+ document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.jump;document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter===filter));render();}));
+ search.addEventListener("input",render);$("#clearSearch").onclick=()=>{search.value="";filter="Todos";document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter==="Todos"));render();};$("#focusSearch").onclick=()=>{document.querySelector("#apps").scrollIntoView({behavior:"smooth"});setTimeout(()=>search.focus(),350);};
+ $("#modalClose").onclick=()=>$("#modalBackdrop").classList.add("hidden");$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")e.currentTarget.classList.add("hidden");});document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#modalBackdrop").classList.add("hidden");if(e.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus();}});
+ $("#dockSaved").onclick=()=>{filter="Favoritos";document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("selected",x.dataset.filter==="Favoritos"));document.querySelector("#apps").scrollIntoView({behavior:"smooth"});render();};
+ function moveLiquid(el){if(!el)return;const parent=dock.getBoundingClientRect(),r=el.getBoundingClientRect();liquid.style.width=r.width+"px";liquid.style.transform=`translateX(${r.left-parent.left-7}px)`;}
+ function activateDock(el){dock.querySelectorAll(".dock-item").forEach(x=>x.classList.toggle("active",x===el));moveLiquid(el);}
+ dock.querySelectorAll(".dock-item").forEach(el=>{el.addEventListener("click",()=>activateDock(el));});
+ const sections=[["inicio",dock.querySelector('[data-dock="inicio"]')],["apps",dock.querySelector('[data-dock="apps"]')],["categorias",dock.querySelector('[data-dock="categorias"]')]];
+ if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>{let visible=entries.filter(x=>x.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible){let item=sections.find(x=>x[0]===visible.target.id)?.[1];if(item)activateDock(item);}},{rootMargin:"-20% 0px -55% 0px",threshold:[0,.15,.4]});sections.forEach(([id])=>{let el=document.getElementById(id);if(el)observer.observe(el);});}
+ window.addEventListener("resize",()=>moveLiquid(dock.querySelector(".dock-item.active")));requestAnimationFrame(()=>moveLiquid(dock.querySelector(".dock-item.active")));
+ render();
 })();
